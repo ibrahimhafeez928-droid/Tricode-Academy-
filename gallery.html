@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ===== SEO Meta Tags ===== -->
+    <title>Gallery - Life at TriCode Academy</title>
+    <meta name="description" content="Explore the life at TriCode Academy – classes, events, student projects, and workshops. A visual glimpse into our vibrant learning community." />
+    <meta name="keywords" content="TriCode Academy gallery, Sakrand IT training, student life, events, workshops, classes" />
+
+    <!-- ===== Favicon ===== -->
+    <link rel="icon" href="assets/img/logo/favicon.ico" type="image/x-icon" />
+
+    <!-- ===== Google Fonts ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- ===== Bootstrap 5 CSS ===== -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- ===== Font Awesome 6 ===== -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- ===== AOS Animation Library ===== -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- ===== GLightbox CSS ===== -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.2.0/dist/css/glightbox.min.css" />
+
+    <!-- ============================================================
+    CUSTOM STYLES
+    ============================================================ -->
+    <style>
+        /* ---------- Brand Variables ---------- */
+        :root {
+            --navy-dark: #002E6E;
+            --navy-gradient-start: #001233;
+            --bright-blue: #1379C4;
+            --light-blue-tint: #E2FBFF;
+            --white: #FFFFFF;
+            --text-dark: #1a1a2e;
+            --shadow-color: rgba(0, 46, 110, 0.15);
+            --shadow-hover: rgba(19, 121, 196, 0.25);
+            --heading-font: 'Poppins', sans-serif;
+            --body-font: 'Inter', sans-serif;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ---------- Global Reset ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: var(--body-font);
+            color: var(--text-dark);
+            background: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--heading-font);
+            font-weight: 700;
+            color: var(--navy-dark);
+        }
+        a {
+            text-decoration: none;
+            color: var(--bright-blue);
+            transition: var(--transition-smooth);
+        }
+        a:hover {
+            color: var(--navy-dark);
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* ---------- Buttons ---------- */
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--bright-blue), var(--navy-dark));
+            color: var(--white);
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 15px var(--shadow-hover);
+            display: inline-block;
+        }
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px var(--shadow-hover);
+            color: var(--white);
+        }
+        .btn-primary-custom.btn-sm {
+            padding: 10px 24px;
+            font-size: 0.9rem;
+        }
+
+        /* ---------- Navbar ---------- */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition-smooth);
+            padding: 12px 0;
+        }
+        .navbar-scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.98);
+        }
+        .navbar .brand-text {
+            font-family: var(--heading-font);
+            font-weight: 800;
+            color: var(--navy-dark);
+            font-size: 1.3rem;
+        }
+        .navbar .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            margin: 0 8px;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 8px 4px;
+        }
+        .navbar .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background: var(--bright-blue);
+            transition: var(--transition-smooth);
+            border-radius: 2px;
+        }
+        .navbar .nav-link:hover::after,
+        .navbar .nav-link.active::after {
+            width: 100%;
+        }
+        .navbar .nav-link.active {
+            color: var(--bright-blue) !important;
+        }
+        .btn-enroll {
+            background: var(--bright-blue);
+            color: white;
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 15px var(--shadow-hover);
+            border: none;
+        }
+        .btn-enroll:hover {
+            background: var(--navy-dark);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px var(--shadow-hover);
+        }
+
+        /* ---------- Footer ---------- */
+        .footer {
+            background: var(--navy-dark);
+            color: var(--white);
+        }
+        .footer a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition-smooth);
+        }
+        .footer a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+        .footer .social-icons a {
+            display: inline-block;
+            width: 38px;
+            height: 38px;
+            line-height: 38px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition-smooth);
+            margin-right: 8px;
+        }
+        .footer .social-icons a:hover {
+            background: var(--bright-blue);
+            transform: translateY(-3px);
+            text-decoration: none;
+        }
+        .footer h6 {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .footer ul {
+            padding-left: 0;
+        }
+        .footer ul li {
+            list-style: none;
+            margin-bottom: 8px;
+        }
+
+        /* ---------- Filter Buttons ---------- */
+        .btn-filter {
+            background: var(--light-blue-tint);
+            color: var(--navy-dark);
+            padding: 10px 28px;
+            border-radius: 50px;
+            border: 2px solid transparent;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+        .btn-filter:hover,
+        .btn-filter.active {
+            background: var(--bright-blue);
+            color: white;
+            border-color: var(--bright-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px var(--shadow-hover);
+        }
+
+        /* ---------- Gallery Grid ---------- */
+        .gallery-item {
+            opacity: 1;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gallery-item.hidden {
+            display: none;
+        }
+        .gallery-item.fade-out {
+            opacity: 0;
+            transform: scale(0.85) translateY(20px);
+        }
+        .gallery-item.fade-in {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .gallery-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px var(--shadow-color);
+            transition: var(--transition-bounce);
+            aspect-ratio: 4 / 3;
+            background: var(--light-blue-tint);
+        }
+        .gallery-image-wrapper:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 12px 40px var(--shadow-hover);
+        }
+        .gallery-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+        .gallery-image-wrapper:hover img {
+            transform: scale(1.06);
+        }
+
+        /* ---------- Gallery Overlay ---------- */
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 46, 110, 0.75);
+            backdrop-filter: blur(2px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition-smooth);
+            border-radius: 14px;
+        }
+        .gallery-image-wrapper:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-overlay .caption {
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 20px;
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+            font-family: var(--heading-font);
+        }
+        .gallery-image-wrapper:hover .gallery-overlay .caption {
+            transform: translateY(0);
+        }
+        .gallery-overlay .caption i {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--bright-blue);
+        }
+
+        /* ---------- Lightbox Glow Border (logo-inspired) ---------- */
+        .glightbox-clean .gslide-description {
+            background: rgba(0, 46, 110, 0.9) !important;
+        }
+        .glightbox-clean .gslide-title {
+            font-family: var(--heading-font) !important;
+            color: var(--bright-blue) !important;
+        }
+
+        /* ---------- Section Header ---------- */
+        .page-header {
+            padding: 60px 0 50px;
+        }
+        .page-header h1 {
+            font-size: 3rem;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 991px) {
+            .navbar .btn-enroll {
+                margin-top: 10px;
+                width: 100%;
+                text-align: center;
+            }
+            .page-header h1 {
+                font-size: 2.4rem;
+            }
+            .gallery-image-wrapper {
+                aspect-ratio: 4 / 3;
+            }
+        }
+        @media (max-width: 767px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            .page-header {
+                padding: 40px 0 30px;
+            }
+            .btn-filter {
+                padding: 6px 16px;
+                font-size: 0.85rem;
+            }
+            .gallery-image-wrapper {
+                aspect-ratio: 1 / 1;
+            }
+        }
+        @media (max-width: 575px) {
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+            .gallery-image-wrapper {
+                aspect-ratio: 1 / 1;
+            }
+            .gallery-overlay .caption {
+                font-size: 0.9rem;
+                padding: 12px;
+            }
+            .gallery-overlay .caption i {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* ---------- Loading Skeleton Shimmer ---------- */
+        .skeleton-loader {
+            background: linear-gradient(90deg, var(--light-blue-tint) 25%, #f0f8ff 50%, var(--light-blue-tint) 75%);
+            background-size: 200% 100%;
+            animation: shimmer-loading 1.5s infinite;
+            border-radius: 14px;
+            aspect-ratio: 4 / 3;
+        }
+        @keyframes shimmer-loading {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+
+    <!-- ===== External Custom CSS (optional) ===== -->
+    <link href="assets/css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- ============================================================
+    NAVIGATION
+    ============================================================ -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/img/logo/logo-white-bg.png" alt="TriCode Academy Logo" height="50" />
+                <span class="brand-text ms-2">TriCode Academy</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+                <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+            <a href="contact.html" class="btn btn-enroll ms-lg-3">Enroll Now</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ============================================================
+PAGE HEADER
+============================================================ -->
+<section class="page-header" style="background: linear-gradient(135deg, #001233, #002E6E);">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 text-white" data-aos="fade-up">
+                <h1 class="fw-bold">Life at TriCode Academy</h1>
+                <p class="lead opacity-75">
+                    A glimpse into our classes, events, and student achievements
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+GALLERY FILTERS
+============================================================ -->
+<section class="gallery-filters py-4">
+    <div class="container">
+        <div class="filter-tabs d-flex flex-wrap justify-content-center gap-2" data-aos="fade-up">
+            <button class="btn btn-filter active" data-filter="all">All</button>
+            <button class="btn btn-filter" data-filter="classes">Classes</button>
+            <button class="btn btn-filter" data-filter="events">Events</button>
+            <button class="btn btn-filter" data-filter="students">Students</button>
+            <button class="btn btn-filter" data-filter="workshops">Workshops</button>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+GALLERY GRID (16 Images – 4 per category)
+============================================================ -->
+<section class="gallery-grid py-4 pb-5">
+    <div class="container">
+        <div class="row g-3" id="galleryContainer">
+
+            <!-- ===== CLASSES (4 images) ===== -->
+            <!-- Class 1 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="classes">
+                <a href="assets/img/gallery/classes/class1.jpg" class="glightbox" data-gallery="gallery1" data-title="Web Development Class">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/classes/class1.jpg" alt="Web Development Class at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-laptop-code"></i>Web Development Class</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Class 2 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="classes">
+                <a href="assets/img/gallery/classes/class2.jpg" class="glightbox" data-gallery="gallery1" data-title="Software Development Session">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/classes/class2.jpg" alt="Software Development Session at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-code"></i>Software Development Session</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Class 3 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="classes">
+                <a href="assets/img/gallery/classes/class3.jpg" class="glightbox" data-gallery="gallery1" data-title="Graphic Design Workshop">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/classes/class3.jpg" alt="Graphic Design Workshop at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-paint-brush"></i>Graphic Design Workshop</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Class 4 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="classes">
+                <a href="assets/img/gallery/classes/class4.jpg" class="glightbox" data-gallery="gallery1" data-title="Digital Marketing Class">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/classes/class4.jpg" alt="Digital Marketing Class at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-bullhorn"></i>Digital Marketing Class</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- ===== EVENTS (4 images) ===== -->
+            <!-- Event 1 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="events">
+                <a href="assets/img/gallery/events/event1.jpg" class="glightbox" data-gallery="gallery1" data-title="Graduation Ceremony 2025">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/events/event1.jpg" alt="Graduation Ceremony at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-graduation-cap"></i>Graduation Ceremony 2025</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Event 2 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="events">
+                <a href="assets/img/gallery/events/event2.jpg" class="glightbox" data-gallery="gallery1" data-title="Tech Fest 2025">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/events/event2.jpg" alt="Tech Fest 2025 at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-rocket"></i>Tech Fest 2025</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Event 3 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="events">
+                <a href="assets/img/gallery/events/event3.jpg" class="glightbox" data-gallery="gallery1" data-title="Award Ceremony">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/events/event3.jpg" alt="Award Ceremony at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-trophy"></i>Award Ceremony</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Event 4 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="events">
+                <a href="assets/img/gallery/events/event4.jpg" class="glightbox" data-gallery="gallery1" data-title="Annual Meetup">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/events/event4.jpg" alt="Annual Meetup at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-users"></i>Annual Meetup</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- ===== STUDENTS (4 images) ===== -->
+            <!-- Student 1 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="students">
+                <a href="assets/img/gallery/students/student1.jpg" class="glightbox" data-gallery="gallery1" data-title="Student Project Showcase">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/students/student1.jpg" alt="Student Project Showcase at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-folder-open"></i>Project Showcase</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Student 2 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="students">
+                <a href="assets/img/gallery/students/student2.jpg" class="glightbox" data-gallery="gallery1" data-title="Student Coding Session">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/students/student2.jpg" alt="Student Coding Session at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-terminal"></i>Coding Session</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Student 3 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="students">
+                <a href="assets/img/gallery/students/student3.jpg" class="glightbox" data-gallery="gallery1" data-title="Student Group Discussion">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/students/student3.jpg" alt="Student Group Discussion at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-comments"></i>Group Discussion</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Student 4 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="students">
+                <a href="assets/img/gallery/students/student4.jpg" class="glightbox" data-gallery="gallery1" data-title="Student Achievement Celebration">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/students/student4.jpg" alt="Student Achievement Celebration at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-star"></i>Achievement Celebration</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- ===== WORKSHOPS (4 images) ===== -->
+            <!-- Workshop 1 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="workshops">
+                <a href="assets/img/gallery/workshops/workshop1.jpg" class="glightbox" data-gallery="gallery1" data-title="Freelancing Workshop">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/workshops/workshop1.jpg" alt="Freelancing Workshop at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-handshake"></i>Freelancing Workshop</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Workshop 2 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="workshops">
+                <a href="assets/img/gallery/workshops/workshop2.jpg" class="glightbox" data-gallery="gallery1" data-title="UI/UX Design Workshop">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/workshops/workshop2.jpg" alt="UI/UX Design Workshop at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-pencil-ruler"></i>UI/UX Design Workshop</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Workshop 3 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="workshops">
+                <a href="assets/img/gallery/workshops/workshop3.jpg" class="glightbox" data-gallery="gallery1" data-title="Digital Marketing Bootcamp">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/workshops/workshop3.jpg" alt="Digital Marketing Bootcamp at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-chart-line"></i>Digital Marketing Bootcamp</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Workshop 4 -->
+            <div class="col-md-4 col-sm-6 gallery-item" data-category="workshops">
+                <a href="assets/img/gallery/workshops/workshop4.jpg" class="glightbox" data-gallery="gallery1" data-title="Networking & Hardware Workshop">
+                    <div class="gallery-image-wrapper">
+                        <img src="assets/img/gallery/workshops/workshop4.jpg" alt="Networking Workshop at TriCode Academy" loading="lazy" />
+                        <div class="gallery-overlay">
+                            <span class="caption"><i class="fas fa-network-wired"></i>Networking Workshop</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div><!-- /row -->
+    </div><!-- /container -->
+</section>
+
+<!-- ============================================================
+FOOTER
+============================================================ -->
+<footer class="footer">
+    <div class="container py-5">
+        <div class="row g-4">
+            <!-- Brand -->
+            <div class="col-lg-4">
+                <img src="assets/img/logo/logo-white-bg.png" alt="TriCode Academy Logo" height="50" />
+                <p class="mt-3 opacity-75" style="max-width: 320px;">
+                    Education • Technology • Innovation — Practical IT Skills Training in Sakrand
+                </p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-lg-2">
+                <h6>Quick Links</h6>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="col-lg-3">
+                <h6>Contact Info</h6>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt me-2"></i>Sakrand, Sindh, Pakistan</li>
+                    <li><i class="fas fa-phone me-2"></i>+92-XXX-XXXXXXX</li>
+                    <li><i class="fas fa-envelope me-2"></i>info@tricodeacademy.com</li>
+                </ul>
+            </div>
+
+            <!-- CTA -->
+            <div class="col-lg-3">
+                <h6>Ready to Enroll?</h6>
+                <a href="contact.html" class="btn btn-primary-custom btn-sm">
+                    Get Started <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="row mt-4 pt-4 border-top border-secondary">
+            <div class="col-12 text-center text-white-50">
+                &copy; 2026 TriCode Academy. All Rights Reserved.
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ============================================================
+SCRIPTS
+============================================================ -->
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js">
+</script>
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js">
+</script>
+<!-- GLightbox JS -->
+<script src="https://cdn.jsdelivr.net/npm/glightbox@3.2.0/dist/js/glightbox.min.js">
+</script>
+<!-- Custom JS (external) -->
+<script src="assets/js/script.js">
+</script>
+
+<!-- ============================================================
+INLINE JAVASCRIPT
+============================================================ -->
+<script>
+    // ---------- Initialize AOS ----------
+    document.addEventListener('DOMContentLoaded', function() {
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 80,
+            easing: 'ease-out-cubic'
+        });
+    });
+
+    // ---------- Navbar scroll effect ----------
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 100) {
+            navbar.classList.add('navbar-scrolled');
+        } else {
+            navbar.classList.remove('navbar-scrolled');
+        }
+    });
+
+    // ---------- GLightbox Initialization ----------
+    document.addEventListener('DOMContentLoaded', function() {
+        const lightbox = GLightbox({
+            selector: '.glightbox',
+            touchNavigation: true,
+            loop: true,
+            zoomable: true,
+            autoplayVideos: true,
+            moreLength: 0,
+            slideEffect: 'fade',
+            plyr: {
+                css: '',
+                controls: '',
+                settings: ''
+            }
+        });
+    });
+
+    // ---------- Gallery Filter with Smooth Animations ----------
+    document.addEventListener('DOMContentLoaded', function() {
+        const filterButtons = document.querySelectorAll('.btn-filter');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+
+                const filterValue = this.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    const category = item.getAttribute('data-category');
+
+                    if (filterValue === 'all' || category === filterValue) {
+                        // Show item with fade-in
+                        item.classList.remove('hidden');
+                        // Force reflow for animation
+                        void item.offsetWidth;
+                        item.classList.remove('fade-out');
+                        item.classList.add('fade-in');
+                    } else {
+                        // Hide item with fade-out
+                        item.classList.remove('fade-in');
+                        item.classList.add('fade-out');
+                        setTimeout(() => {
+                            item.classList.add('hidden');
+                        }, 400);
+                    }
+                });
+            });
+        });
+    });
+
+    // ---------- Close mobile menu on link click ----------
+    document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            const navbarCollapse = document.querySelector('.navbar-collapse');
+            if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+                const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                if (bsCollapse) bsCollapse.hide();
+            }
+        });
+    });
+
+    // ---------- Skeleton Loader Simulation (optional) ----------
+    // If images are slow, this shows a shimmer placeholder
+    // You can remove this block if you have real images
+    document.addEventListener('DOMContentLoaded', function() {
+        const images = document.querySelectorAll('.gallery-image-wrapper img');
+        images.forEach(img => {
+            const wrapper = img.closest('.gallery-image-wrapper');
+            // Add skeleton class initially
+            wrapper.classList.add('skeleton-loader');
+
+            img.addEventListener('load', function() {
+                wrapper.classList.remove('skeleton-loader');
+            });
+
+            // If image fails to load, keep skeleton
+            img.addEventListener('error', function() {
+                wrapper.classList.remove('skeleton-loader');
+                wrapper.style.background = 'var(--light-blue-tint)';
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

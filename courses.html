@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses - TriCode Academy</title>
+    <!-- SEO -->
+    <meta name="description" content="Explore 10+ industry-focused IT courses at TriCode Academy in Sakrand – Web Development, Graphic Design, Digital Marketing & more." />
+    <meta name="keywords" content="IT courses Sakrand, web development, graphic design, freelancing, digital marketing, CIT, DIT" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <style>
+        /* ============================
+               BRAND VARIABLES
+            ============================ */
+        :root {
+            --navy-dark: #002E6E;
+            --navy-gradient-start: #001233;
+            --bright-blue: #1379C4;
+            --light-blue-tint: #E2FBFF;
+            --white: #FFFFFF;
+            --text-dark: #1a1a2e;
+            --shadow-color: rgba(0, 46, 110, 0.15);
+            --shadow-hover: rgba(19, 121, 196, 0.25);
+            --heading-font: 'Poppins', sans-serif;
+            --body-font: 'Inter', sans-serif;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ============================
+               GLOBAL RESET
+            ============================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--body-font);
+            color: var(--text-dark);
+            background: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--heading-font);
+            font-weight: 700;
+            color: var(--navy-dark);
+        }
+        a {
+            text-decoration: none;
+            color: var(--bright-blue);
+            transition: var(--transition-smooth);
+        }
+        a:hover {
+            color: var(--navy-dark);
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* ============================
+               BUTTONS
+            ============================ */
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--bright-blue), var(--navy-dark));
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 15px var(--shadow-hover);
+            display: inline-block;
+        }
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px var(--shadow-hover);
+            color: var(--white);
+        }
+
+        /* ============================
+               NAVBAR
+            ============================ */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition-smooth);
+        }
+        .navbar-scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .navbar .brand-text {
+            font-family: var(--heading-font);
+            font-weight: 800;
+            color: var(--navy-dark);
+            font-size: 1.3rem;
+        }
+        .navbar .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            margin: 0 8px;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+        .navbar .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--bright-blue);
+            transition: var(--transition-smooth);
+        }
+        .navbar .nav-link:hover::after,
+        .navbar .nav-link.active::after {
+            width: 100%;
+        }
+        .navbar .nav-link.active {
+            color: var(--bright-blue) !important;
+        }
+        .btn-enroll {
+            background: var(--bright-blue);
+            color: white;
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 15px var(--shadow-hover);
+        }
+        .btn-enroll:hover {
+            background: var(--navy-dark);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ============================
+               FOOTER
+            ============================ */
+        .footer {
+            background: var(--navy-dark);
+            color: var(--white);
+        }
+        .footer a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition-smooth);
+        }
+        .footer a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+        .footer .social-icons a {
+            display: inline-block;
+            width: 38px;
+            height: 38px;
+            line-height: 38px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition-smooth);
+            margin-right: 8px;
+        }
+        .footer .social-icons a:hover {
+            background: var(--bright-blue);
+            transform: translateY(-3px);
+        }
+
+        /* ============================
+               FILTER BUTTONS
+            ============================ */
+        .btn-filter {
+            background: var(--light-blue-tint);
+            color: var(--navy-dark);
+            padding: 10px 28px;
+            border-radius: 50px;
+            border: 2px solid transparent;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+        .btn-filter:hover,
+        .btn-filter.active {
+            background: var(--bright-blue);
+            color: white;
+            border-color: var(--bright-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px var(--shadow-hover);
+        }
+
+        /* ============================
+               COURSE CARDS
+            ============================ */
+        .course-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow-color);
+            transition: var(--transition-bounce);
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px var(--shadow-hover);
+            border-color: var(--bright-blue);
+        }
+        .course-card .course-image {
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+        }
+        .course-card .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+        .course-card:hover .course-image img {
+            transform: scale(1.05);
+        }
+        .course-card .course-badge {
+            background: var(--bright-blue);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .course-card .course-meta {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .course-card .course-meta i {
+            color: var(--bright-blue);
+            margin-right: 6px;
+        }
+        .course-card .course-body h5 {
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        /* ============================
+               COURSE GRID FILTER ANIMATION
+            ============================ */
+        .course-item {
+            transition: all 0.4s ease;
+            display: block;
+        }
+        .course-item.hidden {
+            display: none;
+        }
+
+        /* ============================
+               RESPONSIVE
+            ============================ */
+        @media (max-width: 991px) {
+            .navbar .btn-enroll {
+                margin-top: 10px;
+                width: 100%;
+                text-align: center;
+            }
+            .course-card .course-image {
+                height: 180px;
+            }
+        }
+        @media (max-width: 767px) {
+            .course-card .course-image {
+                height: 160px;
+            }
+            .btn-filter {
+                padding: 6px 16px;
+                font-size: 0.85rem;
+            }
+        }
+        @media (max-width: 575px) {
+            .course-card .course-image {
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ====== NAVIGATION ====== -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/img/logo/logo-white-bg.png" alt="TriCode Academy Logo" height="50" />
+                <span class="brand-text ms-2">TriCode Academy</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="contact.html" class="btn btn-enroll ms-lg-3">Enroll Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ====== PAGE HEADER ====== -->
+    <section class="page-header py-5" style="background: linear-gradient(135deg, #001233, #002E6E);">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 text-white" data-aos="fade-up">
+                    <h1 class="display-4 fw-bold">Explore Our Courses</h1>
+                    <p class="lead opacity-75">
+                        Choose from 10+ industry-focused courses designed to build
+                        real, marketable skills
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== FILTER TABS ====== -->
+    <section class="course-filters py-4">
+        <div class="container">
+            <div class="filter-tabs d-flex flex-wrap justify-content-center gap-2" data-aos="fade-up">
+                <button class="btn btn-filter active" data-filter="all">All</button>
+                <button class="btn btn-filter" data-filter="development">Development</button>
+                <button class="btn btn-filter" data-filter="design">Design</button>
+                <button class="btn btn-filter" data-filter="marketing">Marketing</button>
+                <button class="btn btn-filter" data-filter="it-diplomas">IT Diplomas</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== COURSE GRID (12 COURSES) ====== -->
+    <section class="courses-grid py-4 pb-5">
+        <div class="container">
+            <div class="row g-4" id="courseContainer">
+
+                <!-- 1. Web Development -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="development">
+                    <div class="course-card h-100">
+                        <div class="course-image">
+                            <img src="assets/img/courses/web-dev.jpg" alt="Web Development Course" />
+                            <span class="course-badge">Popular</span>
+                        </div>
+                        <div class="course-body p-4">
+                            <h5>Web Development</h5>
+                            <p class="text-muted small">Front-end &amp; back-end — HTML, CSS, JS, Bootstrap, PHP/React, live projects.</p>
+                            <div class="course-meta d-flex justify-content-between">
+                                <span><i class="far fa-clock"></i> 3 Months</span>
+                                <span><i class="fas fa-users"></i> On-Campus</span>
+                            </div>
+                            <a href="contact.html" class="btn btn-primary-custom w-100 mt-3">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Software Development -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="development">
+                    <div class="course-card h-100">
+                        <div class="course-image">
+                            <img src="assets/img/courses/software-dev.jpg" alt="Software Development Course" />
+                        </div>
+                        <div class="course-body p-4">
+                            <h5>Software Development</h5>
+                            <p class="text-muted small">Programming fundamentals, OOP, databases, real-world application development.</p>
+                            <div class="course-meta d-flex justify-content-between">
+                                <span><i class="far fa-clock"></i> 6 Months</span>
+                                <span><i class="fas fa-users"></i> On-Campus</span>
+                            </div>
+                            <a href="contact.html" class="btn btn-primary-custom w-100 mt-3">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Graphic Designing -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="design">
+                    <div class="course-card h-100">
+                        <div class="course-image">
+                            <img src="assets/img/courses/graphic-design.jpg" alt="Graphic Designing Course" />
+                        </div>
+                        <div class="course-body p-4">
+                            <h5>Graphic Designing</h5>
+                            <p class="text-muted small">Adobe Photoshop, Illustrator, branding, logo design, social media creatives.</p>
+                            <div class="course-meta d-flex justify-content-between">
+                                <span><i class="far fa-clock"></i> 3 Months</span>
+                                <span><i class="fas fa-users"></i> On-Campus</span>
+                            </div>
+                            <a href="contact.html" class="btn btn-primary-custom w-100 mt-3">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Freelancing -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="marketing">
+                    <div class="course-card h-100">
+                        <div class="course-image">
+                            <img src="assets/img/courses/freelancing.jpg" alt="Freelancing Course" />
+                        </div>
+                        <div class="course-body p-4">
+                            <h5>Freelancing</h5>
+                            <p class="text-muted small">Build a career on Fiverr/Upwork, client comms, proposals, portfolio building.</p>
+                            <div class="course-meta d-flex justify-content-between">
+                                <span><i class="far fa-clock"></i> 2 Months</span>
+                                <span><i class="fas fa-users"></i> On-Campus</span>
+                            </div>
+                            <a href="contact.html" class="btn btn-primary-custom w-100 mt-3">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Digital Marketing -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="marketing">
+                    <div class="course-card h-100">
+                        <div class="course-image">
+                            <img src="assets/img/courses/digital-marketing.jpg" alt="Digital Marketing Course" />
+                        </div>
+                        <div class="course-body p-4">
+                            <h5>Digital Marketing</h5>
+                            <p class="text-muted small">SEO, social media marketing, Facebook/Google Ads, content strategy, analytics.</p>
+                            <div class="course-meta d-flex justify-content-between">
+                                <span><i class="far fa-clock"></i> 3 Months</span>
+                                <span><i class="fas fa-users"></i> On-Campus</span>
+                            </div>
+                            <a href="contact.html" class="btn btn-primary-custom w-100 mt-3">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. CIT -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="it-diplomas">
+                    <div class="course-card h-100">
+                        <div class="course-image">
+                            <img src="assets/img/courses/cit.jpg" alt="Certificate in IT" />
+                        </div>
+                        <div class="course-body p-4">
+                            <h5>Certificate in IT (CIT)</h5>
+                            <p class="text-muted small">Foundational IT skills — computer basics, MS Office, internet &amp; digital literacy.</p>
+                            <div class="course-meta d-flex justify-content-between">
+                                <span><i class="far fa-clock"></i> 3 Months</span>
+                                <span><i class="fas fa-users"></i> On-Campus</span>
+                            </div>
+                            <a href="contact.html" class="btn btn-primary-custom w-100 mt-3">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. DIT -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="it-diplomas">
+                    <div class="course-card h-100">
+                        <div class="course-image">
+                            <img src="assets/img/courses/dit.jpg" alt="Diploma in IT" />
+                        </div>
+                        <div class="course-body p-4">
+                            <h5>Diploma in IT (DIT)</h5>
+                            <p class="text-muted small">Advanced structured IT diploma covering networking, software, office automation.</p>
+                            <div class="course-meta d-flex justify-content-between">
+                                <span><i class="far fa-clock"></i> 6 Months</span>
+                                <span><i class="fas fa-users"></i> On-Campus</span>
+                            </div>
+                            <a href="contact.html" class="btn btn-primary-custom w-100 mt-3">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Video Editing & Motion Graphics -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="design">
+                    <div class="course-card h-100">
+                        <div class="course-image">
+                            <img src="assets/img/courses/video-editing.jpg" alt="Video Editing Course" />
+                        </div>
+                        <div class="course-body p-4">
+                            <h5>Video Editing &amp; Motion Graphics</h5>
+                            <p class="text-muted small">Adobe Premiere Pro, After Effects, reels/short-form editing, color grading.</p>
+                            <div class="course-meta d-flex justify-content-between">
+                                <span><i class="far fa-clock"></i> 4 Months</span>
+                                <span><i class="fas fa-users"></i> On-Campus</span>
+                            </div>
+                            <a href="contact.html" class="btn btn-primary-custom w-100 mt-3">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. UI/UX Design -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="design">
+                    <div class="course-card h-100">
+                        <div class="course-image">
+                            <img src="assets/img/courses/ui-ux.jpg" alt="UI/UX Design Course" />
+                        </div>
+                        <div class="course-body p-4">
+                            <h5>UI/UX Design</h5>
+                            <p class="text-muted small">User research, wireframing, prototyping in Figma, modern interface design.</p>
+                            <div class="course-meta d-flex justify-content-between">
+                                <span><i class="far fa-clock"></i> 3 Months</span>
+                                <span><i class="fas fa-users"></i> On-Campus</span>
+                            </div>
+                            <a href="contact.html" class="btn btn-primary-custom w-100 mt-3">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. Networking & Hardware (CCNA/Basics) -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="it-diplomas">
+                    <div class="course-card h-100">
+                        <div class="course-image">
+                            <img src="assets/img/courses/networking.jpg" alt="Networking & Hardware Course" />
+                        </div>
+                        <div class="course-body p-4">
+                            <h5>Networking &amp; Hardware (CCNA/Basics)</h5>
+                            <p class="text-muted small">Networking fundamentals, hardware troubleshooting, Cisco CCNA basics.</p>
+                            <div class="course-meta d-flex justify-content-between">
+                                <span><i class="far fa-clock"></i> 4 Months</span>
+                                <span><i class="fas fa-users"></i> On-Campus</span>
+                            </div>
+                            <a href="contact.html" class="btn btn-primary-custom w-100 mt-3">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. Mobile App Development -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="development">
+                    <div class="course-card h-100">
+                        <div class="course-image">
+                            <img src="assets/img/courses/mobile-app.jpg" alt="Mobile App Development Course" />
+                        </div>
+                        <div class="course-body p-4">
+                            <h5>Mobile App Development</h5>
+                            <p class="text-muted small">Android/iOS app building using Flutter or React Native fundamentals.</p>
+                            <div class="course-meta d-flex justify-content-between">
+                                <span><i class="far fa-clock"></i> 6 Months</span>
+                                <span><i class="fas fa-users"></i> On-Campus</span>
+                            </div>
+                            <a href="contact.html" class="btn btn-primary-custom w-100 mt-3">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12. Spoken English & Communication -->
+                <div class="col-md-6 col-lg-4 course-item" data-category="development">
+                    <div class="course-card h-100">
+                        <div class="course-image">
+                            <img src="assets/img/courses/spoken-english.jpg" alt="Spoken English Course" />
+                        </div>
+                        <div class="course-body p-4">
+                            <h5>Spoken English &amp; Communication</h5>
+                            <p class="text-muted small">Confidence building, grammar, presentations, interview skills for the job market.</p>
+                            <div class="course-meta d-flex justify-content-between">
+                                <span><i class="far fa-clock"></i> 2 Months</span>
+                                <span><i class="fas fa-users"></i> On-Campus</span>
+                            </div>
+                            <a href="contact.html" class="btn btn-primary-custom w-100 mt-3">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /row -->
+        </div><!-- /container -->
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="footer">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <img src="assets/img/logo/logo-white-bg.png" alt="TriCode Academy Logo" height="50" />
+                    <p class="mt-3 opacity-75">Education • Technology • Innovation — Practical IT Skills Training in Sakrand</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h6 class="text-white">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="text-white">Contact Info</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>Sakrand, Sindh, Pakistan</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i>+92-XXX-XXXXXXX</li>
+                        <li><i class="fas fa-envelope me-2"></i>info@tricodeacademy.com</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="text-white">Ready to Enroll?</h6>
+                    <a href="contact.html" class="btn btn-primary-custom btn-sm">
+                        Get Started <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="row mt-4 pt-4 border-top border-secondary">
+                <div class="col-12 text-center text-white-50">
+                    &copy; 2026 TriCode Academy. All Rights Reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ====== SCRIPTS ====== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js">
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js">
+    </script>
+
+    <script>
+        // ----- AOS INIT -----
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 80,
+            easing: 'ease-out-cubic'
+        });
+
+        // ----- NAVBAR SCROLL EFFECT -----
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // ----- COURSE FILTER (WITH SMOOTH TRANSITIONS) -----
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.btn-filter');
+            const courseItems = document.querySelectorAll('.course-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const filterValue = this.getAttribute('data-filter');
+
+                    courseItems.forEach(item => {
+                        const category = item.getAttribute('data-category');
+
+                        if (filterValue === 'all' || category === filterValue) {
+                            item.classList.remove('hidden');
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.95)';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'scale(1)';
+                            }, 50);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.9)';
+                            setTimeout(() => {
+                                item.classList.add('hidden');
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
